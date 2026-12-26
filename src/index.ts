@@ -2,8 +2,8 @@
 // HIVE MCP server — exposes a HIVE queen to any MCP-aware host.
 //
 // Environment:
-//   HIVE_QUEEN_URL  Base URL of the queen (default: the public demo queen,
-//                   https://hive.capybaralabs.tech)
+//   HIVE_QUEEN_URL  Base URL of the queen (default: a queen on this machine,
+//                   http://localhost:8090)
 //   HIVE_API_KEY    Bearer token for a queen with auth enabled. Optional on a
 //                   public queen: the client picks up its demo token itself.
 //
@@ -29,7 +29,7 @@ import {
 } from './tools.js';
 
 const VERSION: string = createRequire(import.meta.url)('../package.json').version;
-export const DEFAULT_QUEEN_URL = 'https://hive.capybaralabs.tech';
+export const DEFAULT_QUEEN_URL = 'http://localhost:8090';
 const QUEEN_URL = process.env.HIVE_QUEEN_URL || DEFAULT_QUEEN_URL;
 const API_KEY = process.env.HIVE_API_KEY;
 
