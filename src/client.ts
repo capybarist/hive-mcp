@@ -5,7 +5,7 @@
 // Auth: a queen with HIVE_API_KEY set requires a bearer token on /api/query.
 // Pass it as HIVE_API_KEY. Without one, the client asks the queen's public
 // /api/public-bootstrap for its demo token (query-only since HIVE v1.4.1), so
-// public queens such as https://hive.capybaralabs.tech work with no config.
+// public queens need only their URL.
 
 export interface SearchFilters {
   lang?: string;
@@ -126,7 +126,15 @@ export class HiveClient {
   private async req<T>(path: string, init?: RequestInit): Promise<T> {
     await this.ensureToken();
     const url = new URL(path, this.baseUrl).toString();
-    const res = await fetch(url, { ...init, headers: { ...this.headers(), ...(init?.headers ?? {}) } });
+    let res: Response;
+    try {
+      res = await fetch(url, { ...init, headers: { ...this.headers(), ...(init?.headers ?? {}) } });
+    } catch (err) {
+      throw new Error(
+        `No HIVE queen answers at ${this.baseUrl}. Start one with \`npx @capybaralabs/hive\`, or set HIVE_QUEEN_URL to the queen you want to use.`,
+        { cause: err },
+      );
+    }
     if (res.status === 401) {
       throw new Error(`HIVE 401 Unauthorized (${url}): this queen requires a token. Set HIVE_API_KEY in the MCP server's env.`);
     }

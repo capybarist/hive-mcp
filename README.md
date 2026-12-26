@@ -9,14 +9,13 @@ This package is the bridge between any MCP-aware client and a running HIVE queen
 
 Reference: [USE-CASES.md → case 14](https://github.com/capybarist/hive/blob/main/docs/USE-CASES.md#14--mcp-server) in the HIVE repo.
 
-## Try it in one line
+## Quick start
 
-With no configuration it connects to the public demo queen at
-[hive.capybaralabs.tech](https://hive.capybaralabs.tech) (~240 k signed
-fragments from Wikipedia and news feeds), so you can try it before running
-your own node:
+Run a HIVE queen on your machine, then add the server. With no configuration
+it connects to `http://localhost:8090`:
 
 ```bash
+npx @capybaralabs/hive   # wizard, starts a node
 claude mcp add hive -- npx -y @capybaralabs/hive-mcp
 ```
 
@@ -44,7 +43,7 @@ Two environment variables:
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
-| `HIVE_QUEEN_URL` | no | `https://hive.capybaralabs.tech` (public demo) | Base URL of the queen's HTTP API. Use `http://localhost:8090` for a local queen. |
+| `HIVE_QUEEN_URL` | no | `http://localhost:8090` (a local queen) | Base URL of the queen's HTTP API. |
 | `HIVE_API_KEY` | for a private queen with auth enabled | (none) | Bearer token sent as `Authorization` header. Without it, the server uses the queen's public demo token if it publishes one (query-only). |
 
 ### Claude Desktop
@@ -114,8 +113,8 @@ npm run dev   # runs from src/ with tsx (no build step)
 npm run build # emits dist/
 ```
 
-By default it talks to the public demo queen. Set
-`HIVE_QUEEN_URL=http://localhost:8090` to point it at a local queen.
+By default it talks to a local queen at `http://localhost:8090`. Set
+`HIVE_QUEEN_URL` to point it at another one.
 
 ## Transport
 
@@ -124,6 +123,9 @@ transport (for remote multi-user queens) is the next item.
 
 ## Changelog
 
+- **0.3.0** (2026-12): the public demo queen has been retired, so the default
+  is now a local queen (`http://localhost:8090`); a clear message when no queen
+  answers.
 - **0.2.0** (2026-11): defaults to the public demo queen; picks up a queen's
   public demo token automatically when `HIVE_API_KEY` is unset; new
   `hive_status` tool; shows `rerank_score` when the queen reranks; clear error
